@@ -1,10 +1,10 @@
 ---
 sample: read all tags
 result:
-- - !ruby/object:MultiExiftool::Values
+- - !ruby/object:MultiExiftool::ReaderValues
     values:
       sourcefile: regtest/test.jpg
-      exiftoolversion: 13.03
+      exiftoolversion: 13.55
       filename: test.jpg
       directory: regtest
       filesize: 44 kB
@@ -109,4 +109,5 @@ result:
       focallength35efl: '75.0 mm (35 mm equivalent: 112.0 mm)'
       hyperfocaldistance: 29.43 m
       lightvalue: 10.4
-- []
+- !ruby/object:MultiExiftool::Messages
+  all: []
