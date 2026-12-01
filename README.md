@@ -8,6 +8,14 @@ It is designed for dealing with multiple files at once by creating
 commands to call exiftool with various arguments, call it and parsing
 the results.
 
+## Upgrade from multi_exiftool version < 1.0
+
+- Starting with version 1.0, Ruby 2.3 or higher is required.
+- Methods that previously returned an array of error strings now return a message object instead (e.g., change `errors = writer.write; puts errors` to `messages = writer.write; puts messages.errors_or_warnings`).
+- Options in `Reader` or `Writer` instances are now accessible via the options or opts attribute readers (e.g., change `reader.numerical = true` to `reader.opts.numerical = true`).
+
+See also the examples below and in the `examples` directory, as well as the test suite.
+
 ## Examples
 
 ### Reading
@@ -21,7 +29,7 @@ reader.filenames = Dir['*.jpg']
 results = reader.read
 messages = reader.messages
 if messages.errors_or_warnings?
-  $stderr.puts reader.errors_and_warnings
+  $stderr.puts messages.errors_and_warnings
 end
 results.each do |values|
   puts "#{values.file_name}: #{values.comment}"

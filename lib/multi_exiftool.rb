@@ -8,7 +8,7 @@ require_relative 'multi_exiftool/batch'
 
 module MultiExiftool
 
-  VERSION = '0.19.0'
+  VERSION = '1.0.0'
 
   @exiftool_command = 'exiftool'
 

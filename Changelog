@@ -1,3 +1,11 @@
+1.0.0
+Better API with flexible parameters.
+
+Breaking changes:
+- Ruby 2.3 or higher is required.
+- Methods that previously returned an array of error strings now return a message object instead (e.g., change `errors = writer.write; puts errors` to `messages = writer.write; puts messages.errors_or_warnings`).
+- Options in `Reader` or `Writer` instances are now accessible via the options or opts attribute readers (e.g., change `reader.numerical = true` to `reader.opts.numerical = true`).
+
 0.19.0
 Maintenance release: Upgrade to rim 3.0 for development and minimize gem file
 size.
